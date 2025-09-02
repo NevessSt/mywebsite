@@ -275,6 +275,28 @@ const Contact = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactInfo.map((info, index) => {
               const Icon = info.icon;
+              const isWhatsApp = info.title === 'WhatsApp';
+              const isEmail = info.title === 'Email';
+              const isPhone = info.title === 'Phone';
+              
+              const getHref = () => {
+                if (isWhatsApp) return `https://wa.me/2347043054818`;
+                if (isEmail) return `mailto:${info.value}`;
+                if (isPhone) return `tel:${info.value}`;
+                return null;
+              };
+              
+              const CardContent = (
+                <>
+                  <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r ${info.color} rounded-full mb-4`}>
+                    <Icon className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">{info.title}</h3>
+                  <p className="text-blue-600 font-semibold mb-2">{info.value}</p>
+                  <p className="text-gray-600 text-sm">{info.description}</p>
+                </>
+              );
+              
               return (
                 <motion.div
                   key={info.title}
@@ -282,14 +304,22 @@ const Contact = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300 card-hover"
+                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 card-hover"
                 >
-                  <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r ${info.color} rounded-full mb-4`}>
-                    <Icon className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{info.title}</h3>
-                  <p className="text-blue-600 font-semibold mb-2">{info.value}</p>
-                  <p className="text-gray-600 text-sm">{info.description}</p>
+                  {getHref() ? (
+                    <a
+                      href={getHref()}
+                      target={isWhatsApp ? "_blank" : "_self"}
+                      rel={isWhatsApp ? "noopener noreferrer" : undefined}
+                      className="block p-6 text-center hover:bg-gray-50 rounded-2xl transition-colors duration-200"
+                    >
+                      {CardContent}
+                    </a>
+                  ) : (
+                    <div className="p-6 text-center">
+                      {CardContent}
+                    </div>
+                  )}
                 </motion.div>
               );
             })}
