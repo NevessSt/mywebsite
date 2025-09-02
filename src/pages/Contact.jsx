@@ -71,28 +71,28 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email',
-      value: 'hello@example.com',
+      value: 'danielmanji38@gmail.com',
       description: 'Send me an email anytime',
       color: 'from-blue-500 to-cyan-500'
     },
     {
       icon: Phone,
       title: 'Phone',
-      value: '+1 (555) 123-4567',
+      value: '+2347043054818',
       description: 'Call me for urgent matters',
       color: 'from-green-500 to-emerald-500'
     },
     {
       icon: MessageCircle,
       title: 'WhatsApp',
-      value: '+1 (555) 123-4567',
+      value: '+2347043054818',
       description: 'Quick chat on WhatsApp',
       color: 'from-green-600 to-green-500'
     },
     {
       icon: MapPin,
       title: 'Location',
-      value: 'San Francisco, CA',
+      value: 'Abuja, Nigeria',
       description: 'Available for local meetings',
       color: 'from-purple-500 to-pink-500'
     }

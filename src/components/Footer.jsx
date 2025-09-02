@@ -41,7 +41,7 @@ const Footer = () => {
     { icon: Github, href: '#', label: 'GitHub' },
     { icon: Linkedin, href: '#', label: 'LinkedIn' },
     { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:contact@techmaster.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:danielmanji38@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -68,15 +68,15 @@ const Footer = () => {
             <div className="space-y-2 text-sm text-gray-300">
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>contact@techmaster.com</span>
+                <span>danielmanji38@gmail.com</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+2347043054818</span>
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4" />
-                <span>San Francisco, CA</span>
+                <span>Abuja, Nigeria</span>
               </div>
             </div>
           </div>
